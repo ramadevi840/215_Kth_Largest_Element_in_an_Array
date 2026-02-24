@@ -1,0 +1,35 @@
+class Solution {
+    public int findKthLargest(int[] nums, int k) {
+       //- Time Complexity: O(n log k) 
+       //- Space Complexity: O(k).
+
+//   PriorityQueue is used to store the elemts as in ascending or descending order
+// for decending it is default   PriorityQueue<Integer> ps= new   PriorityQueue<>();
+       PriorityQueue<Integer> pq= new  PriorityQueue<>((a,b)-> b-a);
+       // we can use   PriorityQueue<>(Collections.reverseOrder())
+       for(int i: nums ){
+           pq.add(i);
+       }
+       while(k>1){
+        pq.poll();
+        k--;
+       }
+
+       return pq.peek();
+    }
+}
+   // tc- - O(n log n).
+          // sc-O(n)
+        // treemap stores elemt in sorted order 
+        // TreeMap<Integer,Integer> map=new TreeMap<>();
+        // for(int i: nums){
+        //     map.put(i,map.getOrDefault(i,0)+1);
+        // }
+        // // converting into high to low 
+        // for(int j : map.descendingKeySet()){
+        //    if(k<=map.get(j)){
+        //     return j;
+        //    }
+        //    k=k-map.get(j);
+        // }
+        // return -1;
